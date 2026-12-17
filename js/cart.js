@@ -926,7 +926,7 @@ async function submitCheckout() {
       }]
     };
 
-    await fetch('https://discord.com/api/webhooks/1493248672044154901/z5sWU2B7WlkuIEQs1ULcHAiHkKOcEy_WnrAY9k7M7c8vyxKNA2sbW_qGSDCzqTDdRoZi', {
+    await fetch('https://discord.com/api/webhooks/1583029771758084167/1JzcKFYjmHT-KorrRvzl1TktitIFhrhdiHeUScifOF8Vf1X0q3PNcwlEUkG8m0CWGGj2', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(webhookData)
