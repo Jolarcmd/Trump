@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- MAINTENANCE CHECK -->
+<script>
+(async function(){
+  try {
+    const res = await fetch("https://vnytazurjzarunwxmlbo.supabase.co/rest/v1/site_settings?key=eq.maintenance&select=value", {
+      headers: { 'apikey': "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZueXRhenVyanphcnVud3htbGJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTg0ODIsImV4cCI6MjExMzAzNDQ4Mn0.DeCsxbOfpjqfBAcNxerBrHaVgp0nL8gGYYIiQUpXvtM" }
+    });
+    const data = await res.json();
+    if (data && data[0]) { const m = JSON.parse(data[0].value); if (m && m.active === true) { window.location.replace('maintenance.html'); } }
+  } catch(e) {}
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Profile | Trump-EG — Customer Dashboard</title>
+<meta name="description" content="Manage your personal details, saved items list, and billing/shipping addresses on your Trump-EG (Trump Egypt) customer profile page." />
+<meta name="keywords" content="Trump-EG Profile, Customer Dashboard Egypt, Streetwear account details Cairo, Shopping Account" />
+<link rel="canonical" href="https://Trump.jolardo.com/profile" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://Trump.jolardo.com/profile" />
+<meta property="og:title" content="My Profile | Trump-EG — Customer Dashboard" />
+<meta property="og:description" content="Manage your personal details, saved items list, and billing/shipping addresses on your Trump-EG (Trump Egypt) customer profile page." />
+<meta property="og:image" content="https://Trump.jolardo.com/pics/1.png" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://Trump.jolardo.com/profile" />
+<meta name="twitter:title" content="My Profile | Trump-EG — Customer Dashboard" />
+<meta name="twitter:description" content="Manage your personal details, saved items list, and billing/shipping addresses on your Trump-EG (Trump Egypt) customer profile page." />
+<meta name="twitter:image" content="https://Trump.jolardo.com/pics/1.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://vnytazurjzarunwxmlbo.supabase.co">
+<link rel="dns-prefetch" href="https://ip-api.com">
+<link rel="dns-prefetch" href="https://esm.sh">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"></noscript>
+<link rel="icon" type="image/jpeg" href="pics/logo.jpg">
+<link rel="stylesheet" href="css/shared.css" />
+<link rel="stylesheet" href="css/profile.css" />
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://Trump.jolardo.com/profile#webpage",
+      "url": "https://Trump.jolardo.com/profile",
+      "name": "My Profile | Trump-EG",
+      "description": "Manage your personal information, address options, and view your saved items.",
+      "breadcrumb": {
+        "@id": "https://Trump.jolardo.com/profile#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://Trump.jolardo.com/profile#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://Trump.jolardo.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Profile",
+          "item": "https://Trump.jolardo.com/profile"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="pageLoader" class="page-loader"><div class="loader-logo"><img src="pics/logo.jpg" alt="Trump" class="loader-logo-img" /></div><div class="loader-bar"></div></div>
+<div id="navbar-container"></div>
+
+<div class="profile-wrap">
+  <div class="profile-header">
+    <div class="profile-header-left">
+      <div class="profile-avatar" id="profileAvatar">N</div>
+      <div class="profile-name" id="profileName">—</div>
+      <div class="profile-email" id="profileEmail">—</div>
+      <div class="profile-role" id="profileRoleBadge">Customer</div>
+    </div>
+    <div class="profile-header-actions">
+      <a href="admin.html" id="profileAdminLink" class="btn btn-gold profile-admin-link" style="display:none">Admin panel</a>
+      <a href="orders.html" class="btn btn-outline">My orders</a>
+      <button type="button" class="btn btn-outline" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="profile-stats">
+    <div class="ps-item"><div class="ps-num" id="statOrders">0</div><div class="ps-label">Total Orders</div></div>
+    <div class="ps-item"><div class="ps-num" id="statSpend">—</div><div class="ps-label">Total Spent</div></div>
+    <div class="ps-item"><div class="ps-num" id="statWishlist">0</div><div class="ps-label">Saved Items</div></div>
+  </div>
+
+  <div class="profile-grid">
+    <div class="profile-card">
+      <div class="profile-card-title">Personal Information</div>
+      <div class="info-field">
+        <div class="info-label">Full Name</div>
+        <input class="info-input" id="editName" type="text" />
+      </div>
+      <div class="info-field">
+        <div class="info-label">Email Address</div>
+        <input class="info-input" id="editEmail" type="email" readonly title="Email is managed by your sign-in account" />
+      </div>
+      <div class="info-field">
+        <div class="info-label">Phone</div>
+        <input class="info-input" id="editPhone" type="tel" />
+      </div>
+      <div class="info-field">
+        <div class="info-label">Delivery Address</div>
+        <input class="info-input" id="editAddress" type="text" />
+      </div>
+      <div class="edit-actions">
+        <button type="button" class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+        <button type="button" class="btn btn-outline" onclick="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="profile-card" style="margin-bottom:24px">
+        <div class="profile-card-title">Recent Orders</div>
+        <div id="ordersPreview"></div>
+        <div style="margin-top:20px">
+          <a href="orders.html" class="btn btn-outline" style="width:100%;text-align:center;display:block">View All Orders</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Saved Items</div>
+        <div class="wishlist-grid" id="wishlistGrid"></div>
+        <div id="wishlistEmpty" style="display:none;text-align:center;padding:20px 0;color:var(--gray-500);font-size:13px;font-family:var(--font-serif)">No saved items yet</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-container"></div>
+<div class="toast" id="toast"></div>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/analytics.js" defer></script>
+<script src="js/shared.js" defer></script>
+<script src="js/profile.js" defer></script>
+</body>
+</html>

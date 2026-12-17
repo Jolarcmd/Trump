@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- MAINTENANCE CHECK -->
+  <script>
+    (async function () {
+      try {
+        const res = await fetch("https://vnytazurjzarunwxmlbo.supabase.co/rest/v1/site_settings?key=eq.maintenance&select=value", {
+          headers: { 'apikey': "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZueXRhenVyanphcnVud3htbGJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTg0ODIsImV4cCI6MjExMzAzNDQ4Mn0.DeCsxbOfpjqfBAcNxerBrHaVgp0nL8gGYYIiQUpXvtM" }
+        });
+        const data = await res.json();
+        if (data && data[0]) { const m = JSON.parse(data[0].value); if (m && m.active === true) { window.location.replace('maintenance.html'); } }
+      } catch (e) { }
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Shopping Cart | Trump-EG </title>
+  <meta name="description" content="Review and checkout your Trump-EG shopping cart. Complete your order for premium streetwear, hoodies, and clothing shipped across Egypt." />
+  <meta name="keywords" content="Trump-EG Cart, Checkout Egypt, Buy Streetwear Egypt, Online Order Clothing" />
+  <link rel="canonical" href="https://Trump.jolardo.com/cart" />
+  <meta name="robots" content="noindex, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trump-EG" />
+  <meta property="og:url" content="https://Trump.jolardo.com/cart" />
+  <meta property="og:title" content="Shopping Cart | Trump-EG" />
+  <meta property="og:description" content="Review and checkout your Trump-EG shopping cart." />
+  <meta property="og:image" content="https://Trump.jolardo.com/pics/1.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://Trump.jolardo.com/cart" />
+  <meta name="twitter:title" content="Shopping Cart | Trump-EG" />
+  <meta name="twitter:description" content="Review and checkout your Trump-EG shopping cart." />
+  <meta name="twitter:image" content="https://Trump.jolardo.com/pics/1.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://vnytazurjzarunwxmlbo.supabase.co">
+  <link rel="dns-prefetch" href="https://ip-api.com">
+  <link rel="dns-prefetch" href="https://esm.sh">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"></noscript>
+  <link rel="icon" type="image/jpeg" href="pics/logo.jpg">
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://Trump.jolardo.com/cart#webpage",
+        "url": "https://Trump.jolardo.com/cart",
+        "name": "Shopping Cart | Trump-EG",
+        "description": "Shopping cart checkout page for Trump-EG clothing orders.",
+        "breadcrumb": { "@id": "https://Trump.jolardo.com/cart#breadcrumb" },
+        "isPartOf": { "@id": "https://Trump.jolardo.com/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://Trump.jolardo.com/cart#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://Trump.jolardo.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Shop", "item": "https://Trump.jolardo.com/shop" },
+          { "@type": "ListItem", "position": 3, "name": "Cart", "item": "https://Trump.jolardo.com/cart" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div id="pageLoader" class="page-loader">
+    <div class="loader-logo"><img src="pics/logo.jpg" alt="Trump" class="loader-logo-img" /></div>
+    <div class="loader-bar"></div>
+  </div>
+  <div id="navbar-container"></div>
+
+  <div class="cart-page">
+    <h1>Your <em style="font-style:italic">Cart</em></h1>
+    <p class="cart-meta" id="cartMeta">— items</p>
+    <div id="cartContent"></div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div class="toast" id="toast"></div>
+  <script src="js/config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/shared.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</body>
+
+</html>

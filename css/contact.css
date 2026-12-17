@@ -1,0 +1,219 @@
+.contact-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 48px) 48px 100px;
+}
+
+body.has-marquee .contact-page {
+  padding-top: calc(var(--nav-h) + 36px + 48px);
+}
+
+.contact-hero {
+  text-align: center;
+  margin-bottom: 56px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-pre {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+}
+
+.contact-title {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.contact-title em {
+  font-style: italic;
+  display: inline;
+}
+
+.contact-lead {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--gray-500);
+  font-weight: 300;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 64px;
+  align-items: start;
+}
+
+.contact-panel {
+  border: 1px solid var(--gold-border);
+  background: rgba(14, 14, 14, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius);
+  padding: 40px 44px;
+  box-shadow: 0 20px 48px rgba(0,0,0,0.7);
+}
+
+.contact-panel-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-chat-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.contact-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.contact-bubble-in {
+  align-self: flex-start;
+  background: var(--gray-200);
+  color: var(--gray-700);
+  border-bottom-left-radius: 4px;
+}
+
+.contact-bubble-out {
+  align-self: flex-end;
+  background: var(--white);
+  color: var(--black);
+  border-bottom-right-radius: 4px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+.contact-field input,
+.contact-field textarea {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  background: var(--black);
+  border: 1px solid var(--gray-200);
+  color: var(--white);
+  outline: none;
+  resize: vertical;
+  min-height: 48px;
+}
+
+.contact-field textarea {
+  min-height: 140px;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: var(--gray-300);
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-card {
+  border: 1px solid var(--gray-200);
+  padding: 20px 22px;
+  background: transparent;
+}
+
+.contact-card-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 8px;
+}
+
+.contact-card-value {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--white);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.contact-card-value:hover {
+  color: var(--gray-300);
+}
+
+.contact-card-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--gray-700);
+  font-weight: 300;
+}
+
+.contact-empty-note {
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+.contact-wa-quick {
+  display: inline-flex;
+  margin-top: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  border: 1px solid #1faa59;
+  color: #7ce3a6;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-wa-quick:hover {
+  background: #1faa59;
+  color: #041108;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

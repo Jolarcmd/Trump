@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- MAINTENANCE CHECK -->
+<script>
+(async function(){
+  try {
+    const res = await fetch("https://vnytazurjzarunwxmlbo.supabase.co/rest/v1/site_settings?key=eq.maintenance&select=value", {
+      headers: { 'apikey': "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZueXRhenVyanphcnVud3htbGJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTg0ODIsImV4cCI6MjExMzAzNDQ4Mn0.DeCsxbOfpjqfBAcNxerBrHaVgp0nL8gGYYIiQUpXvtM" }
+    });
+    const data = await res.json();
+    if (data && data[0]) { const m = JSON.parse(data[0].value); if (m && m.active === true) { window.location.replace('maintenance.html'); } }
+  } catch(e) {}
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create Account | Trump-EG — Sign Up </title>
+<meta name="description" content="Join Trump-EG (Trump Egypt) and register your customer account today. Get updates on exclusive streetwear drops, oversized t-shirts, hoodies, and premium custom fashion collections." />
+<meta name="keywords" content="Register Trump-EG, Create Account Egypt, Streetwear signup Cairo, Clothing register" />
+<link rel="canonical" href="https://Trump.jolardo.com/register" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://Trump.jolardo.com/register" />
+<meta property="og:title" content="Create Account | Trump-EG — Sign Up for Exclusive Streetwear" />
+<meta property="og:description" content="Join Trump-EG (Trump Egypt) and register your customer account today. Get updates on exclusive streetwear drops, oversized t-shirts, hoodies, and premium custom fashion collections." />
+<meta property="og:image" content="https://Trump.jolardo.com/pics/1.png" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://Trump.jolardo.com/register" />
+<meta name="twitter:title" content="Create Account | Trump-EG — Sign Up for Exclusive Streetwear" />
+<meta name="twitter:description" content="Join Trump-EG (Trump Egypt) and register your customer account today. Get updates on exclusive streetwear drops, oversized t-shirts, hoodies, and premium custom fashion collections." />
+<meta name="twitter:image" content="https://Trump.jolardo.com/pics/1.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://vnytazurjzarunwxmlbo.supabase.co">
+<link rel="dns-prefetch" href="https://ip-api.com">
+<link rel="dns-prefetch" href="https://esm.sh">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"></noscript>
+<link rel="icon" type="image/jpeg" href="pics/logo.jpg">
+<link rel="stylesheet" href="css/shared.css" />
+<link rel="stylesheet" href="css/login.css" />
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://Trump.jolardo.com/register#webpage",
+      "url": "https://Trump.jolardo.com/register",
+      "name": "Create Account | Trump-EG",
+      "description": "Sign up for a new customer account at Trump-EG.",
+      "breadcrumb": {
+        "@id": "https://Trump.jolardo.com/register#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://Trump.jolardo.com/register#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://Trump.jolardo.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Register",
+          "item": "https://Trump.jolardo.com/register"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="pageLoader" class="page-loader"><div class="loader-logo"><img src="pics/logo.jpg" alt="Trump" class="loader-logo-img" /></div><div class="loader-bar"></div></div>
+<div id="navbar-container"></div>
+
+<main class="login-page">
+  <div class="login-card">
+    <div class="login-logo"><img src="pics/logo.jpg" alt="Trump" class="brand-logo-img" /></div>
+    <div class="login-sub">Create your account</div>
+    <form onsubmit="submitRegister(event)">
+      <div class="login-field">
+        <label class="login-label" for="regName">Full name</label>
+        <input class="login-input" id="regName" type="text" autocomplete="name" required />
+      </div>
+      <div class="login-field">
+        <label class="login-label" for="regEmail">Email</label>
+        <input class="login-input" id="regEmail" type="email" autocomplete="email" required />
+      </div>
+      <div class="login-field">
+        <label class="login-label" for="regPass">Password</label>
+        <input class="login-input" id="regPass" type="password" autocomplete="new-password" required minlength="6" />
+      </div>
+      <div class="login-field">
+        <label class="login-label" for="regPass2">Confirm password</label>
+        <input class="login-input" id="regPass2" type="password" autocomplete="new-password" required minlength="6" />
+      </div>
+      <div id="registerError"></div>
+      <div id="registerSuccess" class="login-hint" style="color:var(--gray-300);margin-bottom:12px"></div>
+      <button type="submit" class="btn btn-primary" id="registerSubmit" style="width:100%;margin-top:8px;padding:16px">Create account</button>
+    </form>
+    <p class="login-hint" style="text-align:center;margin-top:24px;margin-bottom:0">
+      Already have an account? <a href="login.html" style="color:var(--gold);text-decoration:none">Sign in</a>
+    </p>
+  </div>
+</main>
+
+<div id="footer-container"></div>
+<div class="toast" id="toast"></div>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/analytics.js" defer></script>
+<script src="js/shared.js" defer></script>
+<script src="js/register.js" defer></script>
+</body>
+</html>

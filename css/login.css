@@ -1,0 +1,143 @@
+/* ============================================================
+   Trump™ — AUTHENTICATION (Apple & Saint Laurent Inspired)
+   Login & Register Stylesheet
+   ============================================================ */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 56px) 24px 64px;
+  background: #000000;
+  position: relative;
+}
+
+body.has-marquee .login-page {
+  padding-top: calc(var(--nav-h) + 36px + 56px);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #08080A;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-radius: var(--radius-lg);
+  padding: 56px 44px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.9), 0 0 36px rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #FFFFFF 50%, transparent 100%);
+}
+
+.login-logo {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.login-sub {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 44px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.login-field {
+  margin-bottom: 24px;
+}
+
+.login-label {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  margin-bottom: 10px;
+  display: block;
+  font-weight: 600;
+}
+
+.login-input {
+  width: 100%;
+  padding: 15px 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: #000000;
+  color: #FFFFFF;
+  transition: var(--transition-fast);
+}
+
+.login-input:focus {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.12);
+}
+
+.login-input::placeholder {
+  color: var(--gray-400);
+}
+
+.login-actions {
+  margin-top: 36px;
+}
+
+.login-actions .btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 12px;
+  color: var(--gray-500);
+  letter-spacing: 0.05em;
+}
+
+.login-footer a {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-left: 6px;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.login-footer a:hover {
+  color: var(--gray-600);
+}
+
+.login-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 12px 18px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 24px;
+  display: none;
+}

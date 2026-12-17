@@ -1,0 +1,9 @@
+
+-- Allow authenticated users to read required tables
+GRANT USAGE ON SCHEMA public TO authenticated;
+
+GRANT SELECT ON TABLE
+  public.profiles,
+  public.products,
+  public.orders
+TO authenticated;

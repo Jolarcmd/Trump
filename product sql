@@ -1,0 +1,67 @@
+create table public.products (
+  id uuid not null default gen_random_uuid (),
+  name text not null,
+  description text null default ''::text,
+  price numeric(12, 2) not null,
+  stock integer not null default 0,
+  category_id text not null,
+  badge text null,
+  sizes text[] not null default array[]::text[],
+  created_at timestamp with time zone null default now(),
+  visibility text not null default 'public'::text,
+  cost numeric(12, 2) not null default 0,
+  slug text null,
+  size_stocks_json jsonb not null default '{}'::jsonb,
+  size_specs_json jsonb not null default '{}'::jsonb,
+  constraint products_pkey primary key (id),
+  constraint products_cost_check check ((cost >= (0)::numeric)),
+  constraint products_price_check check ((price >= (0)::numeric)),
+  constraint products_stock_check check ((stock >= 0)),
+  constraint products_visibility_check check (
+    (
+      visibility = any (array['public'::text, 'private'::text])
+    )
+  )
+) TABLESPACE pg_default;
+
+create unique INDEX IF not exists products_slug_lower_unique on public.products using btree (
+  lower(
+    TRIM(
+      both
+      from
+        slug
+    )
+  )
+) TABLESPACE pg_default
+where
+  (
+    (slug is not null)
+    and (
+      length(
+        TRIM(
+          both
+          from
+            slug
+        )
+      ) > 0
+    )
+  );
+
+create trigger tr_log_products
+after INSERT
+or DELETE
+or
+update on products for EACH row
+execute FUNCTION fn_log_activity ();
+
+
+
+
+
+
+
+
+
+
+
+emsah el prodact kolo el fat w hot da 
